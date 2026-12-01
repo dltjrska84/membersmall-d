@@ -1,0 +1,77 @@
+/* 브랜드 영상 + 멤버 후기 — A·C·F 시안 공용. 테두리 없이 면으로만 구분 */
+.bm { --bm-green: #0B4A42; --bm-fill: #F2F5F3; --bm-ink: #1E2A26; --bm-ink-2: #4A5650; --bm-gold: #F2B53A; color: var(--bm-ink); }
+.bm-sec { padding-top: var(--sec-gap, 88px); }
+/* 호버 변화는 모두 부드럽게 */
+.bm :where(a, button, img, span) { transition: color .25s ease, background-color .25s ease, border-color .25s ease, opacity .25s ease, transform .4s ease, text-decoration-color .25s ease; }
+.bm-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: var(--sec-hd-gap, 28px); }
+.bm[data-align="center"] .bm-head { justify-content: center; text-align: center; }
+.bm[data-align="center"] .bm-head .bm-nav { display: none; }
+.bm-head h2 { margin: 0; font-size: var(--sec-title, 2rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.bm-head p { margin: var(--sec-sub-gap, 6px) 0 0; color: var(--bm-ink-2); font-size: var(--sec-sub, 1rem); }
+
+/* 영상 */
+.bm-video { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 20px; }
+.bm-player { position: relative; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0f1a17; }
+.bm-player img, .bm-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.bm-play { position: absolute; inset: 0; border: 0; background: rgba(0,0,0,.18); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.bm-play:hover { background: rgba(0,0,0,.3); }
+.bm-play span { width: 88px; height: 88px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.bm-play svg { width: 34px; height: 34px; margin-left: 5px; color: var(--bm-green); }
+.bm-list { display: grid; grid-template-rows: repeat(3, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+/* 목록은 썸네일만 — 지금 보는 영상은 녹색 면으로 표시 */
+.bm-list li { min-height: 0; }
+.bm-list button { position: relative; width: 100%; height: 100%; display: block; padding: 0; border: 0; border-radius: 14px; background: var(--bm-fill); cursor: pointer; transition: background .15s; }
+.bm-list button:hover { background: #E6ECE8; }
+.bm-list button[aria-current="true"] { background: var(--bm-green); }
+/* 썸네일이 칸 높이를 밀어내지 않도록 버튼 안에 고정 — 목록 높이는 큰 영상 높이를 따름 */
+.bm-list img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: cover; border-radius: 10px; }
+
+/* 후기 */
+.bm-nav { display: flex; gap: 8px; }
+.bm-nav button { width: 52px; height: 52px; border-radius: 50%; border: 0; background: var(--bm-fill); color: var(--bm-ink); display: grid; place-items: center; cursor: pointer; }
+.bm-nav button:hover { background: #E6ECE8; }
+.bm-nav svg { width: 22px; height: 22px; }
+.bm-track { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 4 * 16px) / 5); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.bm-track::-webkit-scrollbar { display: none; }
+.bm-card { scroll-snap-align: start; position: relative; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: var(--bm-green); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; }
+.bm-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.bm-card.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(6, 30, 26, .88) 0%, rgba(6, 30, 26, .2) 55%, transparent 75%); }
+.bm-card .in { position: relative; z-index: 1; padding: 22px 20px; display: flex; flex-direction: column; gap: 8px; }
+.bm-card.text .in { height: 100%; justify-content: space-between; }
+.bm-card .st { color: var(--bm-gold); letter-spacing: 2px; font-size: .95rem; }
+.bm-card q { quotes: none; font-size: 1rem; line-height: 1.55; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bm-card.text q { -webkit-line-clamp: 7; font-size: 1.05rem; }
+.bm-card .who { font-size: .85rem; opacity: .85; }
+.bm-card a { display: block; margin-top: 4px; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.14); font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #fff; }
+.bm-card a:hover { background: rgba(255,255,255,.24); }
+
+/* 후기 카드 — 분리형(data-review="split"): 사진 위, 글 아래 */
+.bm[data-review="split"] { --bm-fill: #F4F4F4; }
+.bm-rc { scroll-snap-align: start; display: flex; flex-direction: column; border-radius: 16px; overflow: hidden; background: var(--bm-fill); }
+.bm-rc .pic { display: block; aspect-ratio: 1 / 1; margin: 12px 12px 0; border-radius: 12px; overflow: hidden; background: #fff; }
+.bm-rc .pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .3s; }
+.bm-rc .pic img.prod { object-fit: contain; padding: 14%; }
+.bm-rc:hover .pic img { transform: scale(1.04); }
+.bm-rc .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 20px 22px; }
+.bm-rc .st { color: var(--bm-gold); letter-spacing: 2px; font-size: .9rem; }
+.bm-rc q { quotes: none; font-size: 1rem; line-height: 1.55; font-weight: 500; color: var(--bm-ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bm-rc .who { font-size: .85rem; color: var(--bm-ink-2); }
+.bm-rc .prd { margin-top: auto; padding-top: 8px; font-size: .85rem; font-weight: 700; color: var(--bm-green); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bm-rc .prd { text-decoration: underline transparent; text-underline-offset: 3px; }
+.bm-rc .prd:hover { text-decoration-color: currentColor; }
+
+@media (max-width: 1100px) {
+  .bm-video { grid-template-columns: 1fr; }
+  .bm-list { grid-template-rows: none; grid-template-columns: repeat(3, 1fr); }
+  .bm-list button { height: auto; aspect-ratio: 16 / 9; }
+  .bm-track { grid-auto-columns: calc((100% - 2 * 16px) / 3); }
+}
+@media (max-width: 640px) {
+  .bm-head .bm-nav { display: none; }
+  .bm-list { gap: 8px; }
+  .bm-list button { border-radius: 10px; }
+  .bm-list img { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); border-radius: 7px; }
+  .bm-track { grid-auto-columns: 72%; gap: 12px; }
+  .bm-play span { width: 68px; height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) { .bm * { transition: none !important; } .bm-track { scroll-behavior: auto; } }
