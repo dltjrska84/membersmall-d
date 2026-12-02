@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유니베라 멤버스몰 · 시안 D-2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --green-900:#06433e; --green-800:#07534d; --green-700:#0c6a60;
+  --leaf-500:#3eae2c; --leaf-100:#e7f4e2; --leaf-50:#f1f8ed;
+  --ink:#1f2925; --ink-2:#4a554f; --ink-3:#6b746f;
+  --line:#e2e6e4; --line-2:#cfd5d2;
+  --tile:#f4f5f3; --bg-soft:#f7f8f7;
+  --coral:#d9573a; --gold:#c99a3e;
+  --radius:12px;
+  /* 섹션 제목 규칙 — 모든 섹션(공용 영상·후기 포함)이 이 값을 씀 */
+  --sec-gap:96px; --sec-title:36px; --sec-sub:19px; --sec-sub-gap:6px; --sec-hd-gap:32px;
+  --dur:200ms; --ease:cubic-bezier(.2,.6,.2,1);
+}
+*{box-sizing:border-box}
+/* 모든 호버 변화는 부드럽게 — :where라 각 요소에 따로 준 트랜지션이 우선 */
+:where(a,button,span,img,svg,li){transition:color 250ms var(--ease),background-color 250ms var(--ease),border-color 250ms var(--ease),box-shadow 250ms var(--ease),opacity 250ms var(--ease),transform 400ms var(--ease)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-size:18px;line-height:1.55;letter-spacing:-0.01em;word-break:keep-all}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+ul{margin:0;padding:0;list-style:none}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--leaf-500);outline-offset:3px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1544px;margin:0 auto;padding-inline:72px}
+.ico{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.skip{position:absolute;left:16px;top:-60px;background:var(--green-900);color:#fff;padding:12px 18px;border-radius:8px;z-index:100}
+.skip:focus{top:8px}
+
+/* ---------- announcement ---------- */
+.notice{background:var(--green-900);color:#fff;font-size:16px}
+.notice .wrap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:44px}
+.notice b{color:#cdeec4;font-weight:700}
+.notice a{display:inline-flex;align-items:center;gap:4px;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+
+/* ---------- header ---------- */
+/* 스크롤하면 로고·검색 줄은 올라가고 메뉴 줄만 위에 붙어 남음 (컬리 방식) */
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:-96px;z-index:50;transition:box-shadow 250ms var(--ease)}
+.hd.is-stuck{box-shadow:0 4px 16px rgba(15,40,35,.08)}
+/* 로고 | 검색(가운데) | 아이콘 — 3칸으로 나눠 검색창을 화면 중앙에 고정 */
+.hd-top{display:grid;grid-template-columns:1fr minmax(0,560px) 1fr;align-items:center;gap:40px;height:96px}
+.hd-top .search{width:100%;max-width:none}
+.hd-top>:last-child{justify-self:end;margin-left:0}
+.logo img{height:40px;width:auto}
+.search{flex:1;max-width:560px;display:flex;align-items:center;height:56px;border:2px solid var(--green-800);border-radius:28px;padding:0 8px 0 24px}
+.search input{flex:1;border:0;outline:0;font:inherit;font-size:18px;color:var(--ink);background:transparent;min-width:0}
+.search input::placeholder{color:var(--ink-3)}
+.search button{width:48px;height:48px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;color:var(--green-800)}
+.util{margin-left:auto;display:flex;gap:26px}
+.util a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;font-size:15px;font-weight:500;color:var(--ink-2);border-radius:10px;position:relative}
+.util .ico{width:28px;height:28px;color:var(--ink)}
+.util a,.util .ico{transition:color var(--dur) var(--ease)}
+.util a:hover,.util a:hover .ico{color:var(--green-800)}
+.badge{position:absolute;top:4px;left:calc(50% + 2px);min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--coral);color:#fff;font-size:13px;font-weight:700;line-height:20px;text-align:center}
+.gnb{display:flex;align-items:center;justify-content:space-between;height:60px}
+.gnb-main,.gnb-sub{display:flex;align-items:center;gap:4px}
+.gnb a,.gnb button{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 16px;font-size:18px;font-weight:600;color:var(--ink);border-radius:8px;background:none;border:0;position:relative}
+.gnb-main a:hover,.gnb-main button:hover{color:var(--green-700)}
+.gnb .allmenu{padding-left:0;font-weight:700}
+.gnb .allmenu .ico{width:26px;height:26px}
+/* 카테고리 드롭다운 */
+.gnb{position:relative}
+.catmenu{position:absolute;left:0;top:100%;z-index:60;display:flex;width:480px;border-radius:0 0 var(--radius) var(--radius);overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(15,40,35,.08);clip-path:inset(0 0 100% 0);transition:clip-path 450ms cubic-bezier(.22,.61,.36,1)}
+.catmenu[hidden]{display:none}
+.catmenu.is-open{clip-path:inset(0 -40px -60px -40px)}
+.catmenu>*{opacity:0;transition:opacity 300ms var(--ease) 80ms}
+.catmenu.is-open>*{opacity:1}
+.cm-main{flex:none;width:210px;padding:0;background:#fff}
+.gnb .cm-main a{display:flex;height:50px;padding:0 24px;border-radius:0;font-size:17px;font-weight:600;color:var(--ink);transition:background 200ms var(--ease),color 200ms var(--ease)}
+.gnb .cm-main a.is-on{background:var(--tile);color:var(--green-800);font-weight:700}
+.cm-sub{flex:1;padding:0 28px 16px;background:var(--tile)}
+.gnb .cm-sub ul a{display:inline-block;height:50px;line-height:50px;padding:0;border-radius:0;font-size:17px;font-weight:500;color:var(--ink-2);text-decoration:underline transparent;text-underline-offset:4px;transition:color 200ms var(--ease),text-decoration-color 200ms var(--ease)}
+.gnb .cm-sub ul a:hover{color:var(--green-800);text-decoration-color:currentColor}
+.gnb .cm-sub ul li:first-child a{font-weight:700;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.catmenu,.catmenu>*{transition:none}}
+/* 메뉴를 한 묶음으로 — 카테고리 버튼 뒤 남은 폭에 고르게 */
+/* 카테고리 버튼과 메뉴 전부를 한 줄에 같은 간격으로 */
+.gnb-main{flex:1;justify-content:space-between}
+.gnb-links{display:contents}
+.gnb-links a:last-child{padding-right:0}
+.gnb .divider{width:1px;height:20px;background:var(--line-2);margin:0 8px}
+.gnb-sub a{font-size:17px;font-weight:500;color:var(--ink-2)}
+.gnb-sub a:last-child{padding-right:0}
+.gnb-sub a:hover{color:var(--ink)}
+.gnb a[aria-current="page"]::after{content:"";position:absolute;left:16px;right:16px;bottom:0;height:3px;background:var(--green-800);border-radius:2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--tile)}
+.hero-track{position:relative;aspect-ratio:1920/400;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 500ms var(--ease),visibility 0s linear 500ms}
+.slide.is-on{opacity:1;visibility:visible;transition:opacity 500ms var(--ease)}
+.slide img{width:100%;height:100%;object-fit:cover}
+.hero-ctrl{position:absolute;left:0;right:0;bottom:20px;pointer-events:none}
+.hero-ctrl .wrap{display:flex;justify-content:flex-end}
+.hero-pager{pointer-events:auto;display:flex;align-items:center;gap:0;background:rgba(17,28,25,.6);color:#fff;border-radius:20px;padding:2px}
+.hero-pager button{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center}
+.hero-pager button:hover{background:rgba(255,255,255,.14)}
+.hero-pager .ico{width:18px;height:18px}
+.hero-count{font-size:14px;font-weight:600;padding:0 4px;min-width:40px;text-align:center;font-variant-numeric:tabular-nums}
+.hero-count span{opacity:.7;font-weight:500}
+.hero-arrow{position:absolute;top:50%;z-index:2;width:56px;height:56px;margin-top:-28px;border:0;border-radius:50%;background:rgba(255,255,255,.75);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity var(--dur) var(--ease),background var(--dur) var(--ease)}
+.hero-arrow.prev{left:40px}
+.hero-arrow.next{right:40px}
+.hero-arrow .ico{width:26px;height:26px}
+.hero:hover .hero-arrow,.hero-arrow:focus-visible{opacity:1}
+.hero-arrow:hover{background:#fff}
+
+/* ---------- section scaffold ---------- */
+.sec{padding:var(--sec-gap) 0 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:var(--sec-hd-gap)}
+.sec-hd h2{font-size:var(--sec-title);font-weight:700;letter-spacing:-0.02em;line-height:1.3}
+.sec-hd p{font-size:var(--sec-sub);color:var(--ink-2);margin-top:var(--sec-sub-gap)}
+.more{display:inline-flex;align-items:center;gap:4px;min-height:48px;padding:0 4px;font-size:18px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.more:hover{color:var(--green-800)}
+.more .ico{width:20px;height:20px}
+
+/* ---------- benefits ---------- */
+.benefit{padding-top:48px}
+.bnf-box{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.bnf-head{grid-column:1/-1;background:var(--green-800);color:#fff;padding:18px 28px;display:flex;align-items:baseline;gap:16px}
+.bnf-head small{font-size:16px;color:#bfe3b6;font-weight:600}
+.bnf-head strong{font-size:22px;line-height:1.35;font-weight:700}
+.bnf{display:flex;gap:16px;align-items:flex-start;padding:28px 28px;border-left:1px solid var(--line);transition:background var(--dur) var(--ease)}
+.bnf:hover{background:var(--leaf-50)}
+.bnf:nth-child(2){border-left:0}
+.bnf .ic{width:56px;height:56px;border-radius:50%;background:var(--leaf-50);color:var(--green-800);display:grid;place-items:center;flex:none}
+.bnf:hover .ic{background:#fff}
+.bnf .ic .ico{width:28px;height:28px}
+.bnf dt{font-size:16px;font-weight:600;color:var(--ink-2)}
+.bnf dd{margin:2px 0 0}
+.bnf .big{display:block;font-size:22px;font-weight:700;color:var(--ink);line-height:1.35}
+.bnf .big em{font-style:normal;color:var(--coral)}
+.bnf .sub{display:block;font-size:16px;color:var(--ink-2);margin-top:4px}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(5,1fr);gap:24px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:16px;padding:8px 0;border-radius:16px}
+.cat .ring{width:184px;height:184px;border-radius:50%;overflow:hidden;background:var(--tile);box-shadow:0 0 0 0 #fff,0 0 0 0 var(--green-800);transition:box-shadow 400ms var(--ease)}
+.cat:hover .ring{box-shadow:0 0 0 5px #fff,0 0 0 7px var(--green-800)}
+.cat img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease)}
+.cat span{font-size:20px;font-weight:500;color:var(--ink);transition:color 300ms var(--ease)}
+.cat:hover img{transform:scale(1.06)}
+.cat:hover span{color:var(--green-800);font-weight:600}
+
+/* ---------- chips / tabs ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.chip{height:48px;padding:0 22px;border-radius:24px;border:1px solid var(--line-2);background:#fff;font-size:17px;font-weight:600;color:var(--ink-2);transition:all var(--dur) var(--ease)}
+.chip:hover{border-color:var(--green-800);color:var(--green-800)}
+.chip[aria-selected="true"],.chip[aria-pressed="true"]{background:var(--green-800);border-color:var(--green-800);color:#fff}
+
+/* ---------- product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px 24px}
+.card{position:relative;display:flex;flex-direction:column}
+.card>a{display:flex;flex-direction:column;border-radius:var(--radius)}
+.thumb{position:relative;aspect-ratio:1/1;background:var(--tile);border-radius:var(--radius);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain;padding:10%;mix-blend-mode:multiply;transition:transform 500ms var(--ease)}
+.card>a:hover .thumb img{transform:scale(1.05)}
+.card>a:hover .name{color:var(--green-800)}
+/* 순위·뱃지 띠: 사진 왼쪽 위 모서리에 붙여 한 줄로 잇고, 끝 칸 오른쪽 아래만 둥글게 */
+.ptags{position:absolute;left:0;top:0;display:flex}
+.rank{min-width:32px;height:30px;padding:0 8px;background:var(--green-900);color:#fff;font-size:15px;font-weight:800;line-height:30px;text-align:center;font-variant-numeric:tabular-nums}
+.ptag{height:30px;padding:0 10px;font-size:14px;font-weight:800;line-height:30px;letter-spacing:.02em}
+.ptags>:last-child{border-radius:0 0 6px 0}
+.ptag.new{background:#E8774F;color:#fff}
+.ptag.best{background:#1DB04B;color:#fff}
+.flag{position:absolute;left:12px;top:12px;height:30px;padding:0 10px;border-radius:6px;background:#fff;border:1px solid var(--green-800);color:var(--green-800);font-size:14px;font-weight:700;line-height:28px}
+.info{padding-top:14px;display:flex;flex-direction:column;gap:6px}
+.cat-label{font-size:15px;font-weight:600;color:var(--green-700)}
+.name{font-size:19px;font-weight:600;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color 300ms var(--ease)}
+.price{display:flex;flex-direction:column;gap:0}
+.price del{font-size:16px;color:var(--ink-3);font-weight:500}
+.price .now{display:flex;align-items:baseline;gap:8px}
+.price .rate{font-size:22px;font-weight:800;color:var(--coral)}
+.price strong{font-size:22px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.price strong small{font-size:18px;font-weight:600;margin-left:1px}
+.price .lbl{font-size:14px;font-weight:700;color:var(--green-800);background:var(--leaf-100);border-radius:4px;padding:1px 6px;align-self:center}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px;color:var(--ink-2);min-height:26px}
+.stars{display:inline-flex;align-items:center;gap:4px;color:var(--ink);font-weight:600}
+.stars svg{width:18px;height:18px;fill:var(--gold);stroke:none}
+.stars span{color:var(--ink-2);font-weight:500}
+.tag{font-size:14px;font-weight:600;color:var(--ink-2);border:1px solid var(--line-2);border-radius:4px;padding:1px 6px}
+.cart-btn{width:48px;height:48px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.06);transition:all var(--dur) var(--ease)}
+.cart-btn:hover{color:var(--coral)}
+.cart-btn[aria-pressed="true"]{color:var(--coral)}
+.cart-btn[aria-pressed="true"] .ico{fill:currentColor}
+/* 장바구니: 카드 맨 아래 면으로 된 넓은 버튼 */
+/* 링크 상자를 풀어 사진 → 담기 → 정보 순으로 배치 */
+.card>a{display:contents}
+.card .thumb{order:0}
+.card .info{order:2}
+.put-btn{order:1;margin-top:10px;width:100%;height:44px;border:1px solid #E8E8E8;border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:background 250ms var(--ease),color 250ms var(--ease),border-color 250ms var(--ease)}
+.put-btn .ico{width:20px;height:20px}
+.put-btn:hover{background:#F9F9F9}
+.cart-btn .ico{width:24px;height:24px}
+.card .actions{position:absolute;right:18px;top:0;aspect-ratio:auto;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;pointer-events:none;width:48px}
+.card .actions button{pointer-events:auto}
+
+/* ---------- 이벤트 ---------- */
+.ev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ev a{display:block}
+.ev-img{display:block;aspect-ratio:1/1;border-radius:var(--radius);overflow:hidden;background:var(--tile)}
+.ev-img img{width:100%;height:100%;object-fit:cover;transition:transform 500ms var(--ease)}
+.ev a:hover .ev-img img{transform:scale(1.04)}
+.ev-state{display:inline-block;margin-top:16px;height:28px;padding:0 10px;border-radius:6px;background:var(--leaf-100);color:var(--green-800);font-size:14px;font-weight:700;line-height:28px}
+.ev-state.end{background:var(--tile);color:var(--ink-3)}
+.ev-title{display:block;margin-top:10px;font-size:20px;font-weight:700;color:var(--ink);transition:color 300ms var(--ease)}
+.ev a:hover .ev-title{color:var(--green-800)}
+.ev-date{display:block;margin-top:4px;font-size:16px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- 기획전 ---------- */
+.promo{display:block;border-radius:16px;overflow:hidden;background:#e3eee5;position:relative}
+.promo img{width:100%;aspect-ratio:1920/274;object-fit:cover;transition:transform 250ms var(--ease)}
+.promo:hover img{transform:scale(1.015)}
+.promo-tag{position:absolute;left:24px;top:20px;height:32px;padding:0 12px;border-radius:6px;background:var(--green-900);color:#fff;font-size:15px;font-weight:700;line-height:32px}
+
+/* ---------- reviews ---------- */
+.reviews{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.rv{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff;transition:border-color var(--dur) var(--ease)}
+.rv:hover{border-color:var(--line-2)}
+.rv-photo{aspect-ratio:4/3;overflow:hidden;background:var(--tile)}
+.rv-photo img{width:100%;height:100%;object-fit:cover;transition:transform 250ms var(--ease)}
+.rv-photo.contain img{object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.rv:hover .rv-photo img{transform:scale(1.03)}
+.rv-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.rv-stars{display:flex;gap:2px}
+.rv-stars svg{width:20px;height:20px;fill:var(--gold)}
+.rv-text{font-size:18px;line-height:1.6;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rv-who{font-size:16px;color:var(--ink-2)}
+.rv-prod{margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.rv-prod img{width:52px;height:52px;border-radius:8px;background:var(--tile);object-fit:contain;padding:4px;mix-blend-mode:multiply;flex:none}
+.rv-prod b{display:block;font-size:16px;font-weight:600;line-height:1.35}
+.rv-prod span{font-size:16px;color:var(--ink-2)}
+
+/* ---------- brand & cs ---------- */
+.duo{display:grid;grid-template-columns:1.6fr 1fr;gap:24px}
+.brand{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;background:var(--leaf-50);border-radius:16px;padding:48px 48px;overflow:hidden;min-height:340px}
+.brand small{font-size:17px;font-weight:700;color:var(--green-700)}
+.brand h3{font-size:32px;line-height:1.35;font-weight:700;margin:10px 0 14px;letter-spacing:-0.02em}
+.brand p{font-size:18px;color:var(--ink-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:56px;padding:0 28px;border-radius:28px;font-size:18px;font-weight:700;border:0;transition:background var(--dur) var(--ease)}
+.btn-primary{background:var(--green-800);color:#fff}
+.btn-primary:hover{background:var(--green-900)}
+.btn-line{background:#fff;border:1px solid var(--line-2);color:var(--ink)}
+.btn-line:hover{border-color:var(--green-800);color:var(--green-800)}
+.brand .btn{margin-top:28px}
+.brand-img{position:relative;aspect-ratio:1/1;max-width:300px;justify-self:center;width:100%;border-radius:50%;background:#fff;overflow:hidden}
+.brand-img img{width:100%;height:100%;object-fit:contain;padding:12%}
+.cs{background:#F4F4F4;border-radius:16px;padding:40px 48px;display:grid;grid-template-columns:1fr minmax(0,560px);align-items:center;gap:40px}
+.cs h3{font-size:22px;font-weight:700}
+.cs .tel{display:block;font-size:40px;font-weight:800;letter-spacing:-0.01em;color:var(--green-900);margin-top:10px;font-variant-numeric:tabular-nums}
+.cs .hours{font-size:18px;color:var(--ink-2);margin-top:4px}
+.cs .links{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cs .links .btn{background:#fff;border-color:transparent}
+.cs .links .btn{padding:0 16px;font-size:17px;font-weight:600}
+
+/* ---------- footer ---------- */
+.ft{margin-top:120px;background:var(--bg-soft);border-top:1px solid var(--line);padding:48px 0 64px;color:var(--ink-2);font-size:16px}
+.ft-links{display:flex;flex-wrap:wrap;gap:4px 28px;padding-bottom:28px;border-bottom:1px solid var(--line);margin-bottom:28px}
+.ft-links a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;font-weight:600;color:var(--ink)}
+.ft-links a:first-child{color:var(--green-800);font-weight:700}
+.ft-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:48px}
+.ft-grid img{display:block;height:32px;width:auto;margin-bottom:28px}
+.ft-grid dl{margin:0;display:flex;flex-wrap:wrap;gap:4px 20px;max-width:880px;line-height:1.7}
+.ft-grid dl div{display:flex;gap:6px}
+.ft-grid dt{font-weight:600;color:var(--ink)}
+.ft-grid dd{margin:0}
+.ft-cs{text-align:right;flex:none}
+.ft-cs strong{display:block;margin:3px 0;font-size:28px;color:var(--ink);font-weight:800}
+.copy{margin-top:24px;font-size:15px;color:var(--ink-3)}
+
+.tabbar{display:none}
+
+/* ---------- responsive ---------- */
+@media (max-width:1280px){
+  .cat .ring{width:min(184px,15vw);height:min(184px,15vw)}
+  .util{gap:12px}
+}
+@media (max-width:1024px){
+  .wrap{padding-inline:32px}
+  .grid,.reviews{grid-template-columns:repeat(3,1fr)}
+  .gnb-sub{display:none}
+  .duo{grid-template-columns:1fr}
+  .bnf-box{grid-template-columns:1fr 1fr}
+  .bnf:nth-child(4){border-left:0}
+  .bnf:nth-child(n+4){border-top:1px solid var(--line)}
+}
+@media (max-width:768px){
+  :root{--sec-gap:64px;--sec-title:26px;--sec-sub:17px;--sec-sub-gap:4px;--sec-hd-gap:20px}
+  body{font-size:17px;padding-bottom:72px}
+  .wrap{padding-inline:20px}
+  .notice{font-size:15px}
+  .notice .wrap{min-height:40px;gap:8px}
+  .notice .wrap>a{display:none}
+  .hd{top:-64px}
+  .hd-top{height:64px;gap:12px;display:flex}
+  .hd-top>:last-child{margin-left:auto}
+  .logo img{height:30px}
+  .search{display:none}
+  .util a{min-width:44px;height:48px}
+  .util a span,.util .hide-m{display:none}
+  .util .badge{left:calc(50% + 2px);top:2px}
+  .gnb{height:52px;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}
+  .gnb::-webkit-scrollbar{display:none}
+  .gnb a,.gnb button{height:48px;padding:0 12px;font-size:17px;white-space:nowrap}
+  .gnb .allmenu{display:none}
+  .gnb .divider{display:none}
+  .gnb a[aria-current="page"]::after{left:12px;right:12px}
+  .hero-track{aspect-ratio:1/1}
+  .hero-ctrl{bottom:14px}
+  .hero-arrow{display:none}
+  .hero-pager button{width:36px;height:36px}
+  .sec-hd{align-items:center}
+  .ev-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .ev{scroll-snap-align:start}
+  .ev-title{font-size:18px}
+  .sec-hd .more span{display:none}
+  .benefit{padding-top:24px}
+  .bnf-box{grid-template-columns:1fr}
+  .bnf-head{flex-direction:column;gap:2px;padding:18px 20px}
+  .bnf-head strong{font-size:20px}
+  .bnf{padding:18px 20px;border-left:0;border-top:1px solid var(--line);align-items:center}
+  .bnf .ic{width:48px;height:48px}
+  .bnf .big{font-size:19px}
+  .bnf .sub{font-size:15px;margin-top:0}
+  .cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-snap-type:x mandatory}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:0 0 104px;scroll-snap-align:start;gap:10px}
+  .cat .ring{width:88px;height:88px}
+  .cat span{font-size:16px;white-space:nowrap}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding-inline:20px;scrollbar-width:none;margin-bottom:20px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:0 18px;font-size:16px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:36px 12px}
+  .info{padding-top:12px;gap:6px}
+  .name{font-size:17px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:calc(17px*1.4*2)}
+  .price del{font-size:15px}
+  .price .rate,.price strong{font-size:20px}
+  .price .now{gap:6px;flex-wrap:wrap}
+  .price .lbl{display:none}
+  .meta{font-size:15px}
+  .tag{font-size:13px}
+  .rank{min-width:36px;height:36px;font-size:17px}
+  .card .actions{right:8px;width:44px}
+  .cart-btn{width:44px;height:44px}
+  .promo img{aspect-ratio:auto;height:150px;object-position:22% 50%}
+  .promo-tag{display:none}
+  .reviews{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;gap:12px;scrollbar-width:none}
+  .reviews::-webkit-scrollbar{display:none}
+  .rv{flex:0 0 78%;scroll-snap-align:start}
+  .brand{grid-template-columns:1fr;padding:32px 24px;min-height:0}
+  .brand h3{font-size:24px}
+  .brand-img{display:none}
+  .cs{padding:28px 24px;grid-template-columns:1fr;gap:24px}
+  .cs .tel{font-size:32px}
+  .ft{margin-top:80px;padding:32px 0 40px;font-size:15px}
+  .ft-links{gap:0 18px}
+  .ft-links a{font-size:15px}
+  .ft-grid{flex-direction:column-reverse;gap:24px}
+  .ft-cs{text-align:left}
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;height:68px;background:#fff;border-top:1px solid var(--line);z-index:60;padding-bottom:env(safe-area-inset-bottom)}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--ink-2)}
+  .tabbar a[aria-current="page"]{color:var(--green-800)}
+  .tabbar .ico{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:0ms !important;animation:none !important}
+  .card>a:hover .thumb img,.cat:hover img,.rv:hover .rv-photo img,.promo:hover img{transform:none}
+}
+</style>
+<link rel="stylesheet" href="../shared/media.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></symbol>
+  <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.3C1.6 7.3 3.9 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.4 0 5.7 3.3 4.5 6.7C19.5 15.4 12 20 12 20Z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2l2.2 10.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20c0 1-1 1.5-3 1.5h-2"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.6"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9h4.5a2 2 0 0 1 0 4H9V9zM9 13v3"/></symbol>
+  <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 8V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2a2.5 2.5 0 0 0 0 5v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a2.5 2.5 0 0 0 0-5z" transform="translate(0 1.5)"/><path d="M14 7v10" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 9h4l4 4v3h-8"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></symbol>
+  <symbol id="i-play-c" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></symbol>
+</svg>
+
+<div class="notice" role="region" aria-label="회원 혜택 안내">
+  <div class="wrap">
+    <p>멤버스몰 회원이라면 <b>첫 구매 5,000원 할인</b> · 5만 원 이상 무료배송</p>
+    <a href="/coupon">쿠폰 받기</a>
+  </div>
+</div>
+
+<header class="hd">
+  <div class="wrap">
+    <div class="hd-top">
+      <a class="logo" href="/" aria-label="유니베라 멤버스몰 홈"><img src="../../assets/ucspro.uvmembers.com/brand/logo-membersmall-h.png" alt="유니베라 멤버스몰" width="216" height="40"></a>
+      <form class="search" role="search" action="/search">
+        <label class="sr-only" for="q">상품 검색</label>
+        <input id="q" name="q" type="search" placeholder="찾으시는 상품을 입력하세요 (예: 슈퍼겔)">
+        <button type="submit" aria-label="검색"><svg class="ico"><use href="#i-search"/></svg></button>
+      </form>
+      <nav class="util" aria-label="회원 메뉴">
+        <a href="/login" class="hide-m"><svg class="ico"><use href="#i-login"/></svg><span>로그인</span></a>
+        <a href="/mypage"><svg class="ico"><use href="#i-user"/></svg><span>마이페이지</span></a>
+        <a href="/cart" aria-label="장바구니 2개"><svg class="ico"><use href="#i-cart"/></svg><span>장바구니</span><b class="badge">2</b></a>
+        <a href="/cs" class="hide-m"><svg class="ico"><use href="#i-headset"/></svg><span>고객센터</span></a>
+      </nav>
+    </div>
+    <nav class="gnb" aria-label="주 메뉴">
+      <div class="gnb-main">
+        <button class="allmenu" type="button" aria-expanded="false" aria-controls="megamenu"><svg class="ico"><use href="#i-menu"/></svg>카테고리</button>
+        <div class="gnb-links">
+          <a href="/shop">전제품</a>
+          <a href="/shop?sort=best">베스트</a>
+          <a href="/coupon">쿠폰존</a>
+          <a href="/brand">브랜드소개</a>
+          <a href="/event">이벤트</a>
+          <a href="/magazine">매거진</a>
+          <a href="/notice">공지사항</a>
+        </div>
+      </div>
+      <!-- 카테고리 드롭다운: 왼쪽 대분류에 마우스를 올리면 오른쪽에 소분류 (원본 사이트 카테고리) -->
+      <div class="catmenu" id="megamenu" hidden>
+        <ul class="cm-main">
+          <li><a href="/shop?cat=D20A10" data-i="0" class="is-on">건강기능식품</a></li>
+          <li><a href="/shop?cat=D20A20" data-i="1">건강식품</a></li>
+          <li><a href="/shop?cat=D30A20" data-i="2">뷰티케어</a></li>
+          <li><a href="/shop?cat=D30A30" data-i="3">헤어/바디</a></li>
+          <li><a href="/shop?cat=D30A40" data-i="4">덴탈케어</a></li>
+        </ul>
+        <div class="cm-sub">
+          <ul data-i="0">
+            <li><a href="/shop?cat=D20A10">건강기능식품 전체보기</a></li>
+            <li><a href="/shop?cat=D20A1001">기초/영양</a></li>
+            <li><a href="/shop?cat=D20A1002">면역</a></li>
+            <li><a href="/shop?cat=D20A1003">여성건강</a></li>
+            <li><a href="/shop?cat=D20A1004">구강건강</a></li>
+            <li><a href="/shop?cat=D20A1005">장건강</a></li>
+            <li><a href="/shop?cat=D20A1006">체지방·근육구성·영양</a></li>
+            <li><a href="/shop?cat=D20A1007">뼈·관절·혈관</a></li>
+            <li><a href="/shop?cat=D20A1008">눈·두뇌·간·항산화</a></li>
+            <li><a href="/shop?cat=D20A1009">어린이</a></li>
+            <li><a href="/shop?cat=D20A1010">흑삼</a></li>
+            <li><a href="/shop?cat=D20A1011">수면</a></li>
+          </ul>
+          <ul data-i="1" hidden>
+            <li><a href="/shop?cat=D20A20">건강식품 전체보기</a></li>
+            <li><a href="/shop?cat=D20A2001">원기회복</a></li>
+            <li><a href="/shop?cat=D20A2002">영양</a></li>
+            <li><a href="/shop?cat=D20A2003">이너뷰티</a></li>
+            <li><a href="/shop?cat=D20A2004">수분보충</a></li>
+          </ul>
+          <ul data-i="2" hidden>
+            <li><a href="/shop?cat=D30A20">뷰티케어 전체보기</a></li>
+            <li><a href="/shop?cat=D30A2001">진정케어</a></li>
+            <li><a href="/shop?cat=D30A2002">보습케어</a></li>
+            <li><a href="/shop?cat=D30A2003">미백케어</a></li>
+            <li><a href="/shop?cat=D30A2004">민감/보호케어</a></li>
+            <li><a href="/shop?cat=D30A2005">안티에이징</a></li>
+            <li><a href="/shop?cat=D30A2006">자외선차단</a></li>
+            <li><a href="/shop?cat=D30A2007">메이크업</a></li>
+            <li><a href="/shop?cat=D30A2008">클렌징</a></li>
+            <li><a href="/shop?cat=D30A2009">남성용</a></li>
+          </ul>
+          <ul data-i="3" hidden>
+            <li><a href="/shop?cat=D30A30">헤어/바디 전체보기</a></li>
+            <li><a href="/shop?cat=D30A3001">헤어</a></li>
+            <li><a href="/shop?cat=D30A3002">바디</a></li>
+            <li><a href="/shop?cat=D30A3003">핸드크림</a></li>
+          </ul>
+          <ul data-i="4" hidden>
+            <li><a href="/shop?cat=D30A40">덴탈케어 전체보기</a></li>
+            <li><a href="/shop?cat=D30A4001">덴탈케어</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-roledescription="carousel" aria-label="기획 배너">
+  <div class="hero-track" id="heroTrack">
+    <div class="slide is-on" role="group" aria-roledescription="slide" aria-label="1 / 3">
+      <a href="/product/6?cat1=D20"><picture>
+        <source media="(max-width:768px)" srcset="../../assets/ucsproapi.univera.com/upload_content/1/20260916/KakaoTalk_20260901_094325268_12.jpg">
+        <img src="../../assets/ucsproapi.univera.com/upload_content/1/20261102/KakaoTalk_20261102_151125986_03.jpg" alt="유니베라 슈퍼겔맥스 — 매일 챙기는 면역 루틴, 한 잔이면 충분해요">
+      </picture></a>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="2 / 3">
+      <a href="/product/84?cat1=D30" tabindex="-1"><picture>
+        <source media="(max-width:768px)" srcset="../../assets/ucsproapi.univera.com/upload_content/1/20260916/KakaoTalk_20260901_094325268_14.jpg">
+        <img src="../../assets/ucsproapi.univera.com/upload_content/1/20261102/KakaoTalk_20261102_151125986_04.jpg" alt="알로엔 디오리진 스킨케어 100 — 촉촉한 하루의 시작, 3중특허 알로에케어" loading="lazy">
+      </picture></a>
+    </div>
+    <div class="slide" role="group" aria-roledescription="slide" aria-label="3 / 3">
+      <a href="/product/1?cat1=D20" tabindex="-1"><picture>
+        <source media="(max-width:768px)" srcset="../../assets/ucsproapi.univera.com/upload_content/1/20260916/KakaoTalk_20260901_094325268_16.jpg">
+        <img src="../../assets/ucsproapi.univera.com/upload_content/1/20261102/KakaoTalk_20261102_151125986_05.jpg" alt="유니베라 흑삼기력 — 국내산 6년근 흑삼, 활기찬 하루의 시작" loading="lazy">
+      </picture></a>
+    </div>
+  </div>
+  <button type="button" class="hero-arrow prev" aria-label="이전 배너"><svg class="ico"><use href="#i-left"/></svg></button>
+  <button type="button" class="hero-arrow next" aria-label="다음 배너"><svg class="ico"><use href="#i-right"/></svg></button>
+  <div class="hero-ctrl">
+    <div class="wrap">
+      <div class="hero-pager">
+        <button type="button" id="heroPrev" aria-label="이전 배너"><svg class="ico"><use href="#i-left"/></svg></button>
+        <p class="hero-count" aria-live="polite"><b id="heroCur">1</b> <span>/ 3</span></p>
+        <button type="button" id="heroNext" aria-label="다음 배너"><svg class="ico"><use href="#i-right"/></svg></button>
+        <button type="button" id="heroPause" aria-label="자동 넘김 멈춤"><svg class="ico"><use href="#i-pause"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="sec" aria-labelledby="catTitle">
+  <div class="wrap">
+    <div class="sec-hd"><div><h2 id="catTitle">무엇을 찾고 계시나요?</h2><p>필요한 분야를 누르면 해당 상품만 모아 보여드려요</p></div></div>
+    <ul class="cats">
+      <li><a class="cat" href="/shop?cat=D20A10"><span class="ring"><img src="../../assets/ucspro.uvmembers.com/home/ico_search_top_1.png" alt=""></span><span>건강기능식품</span></a></li>
+      <li><a class="cat" href="/shop?cat=D20A20"><span class="ring"><img src="../../assets/ucspro.uvmembers.com/home/ico_search_top_2.png" alt=""></span><span>건강식품</span></a></li>
+      <li><a class="cat" href="/shop?cat=D30A20"><span class="ring"><img src="../../assets/ucspro.uvmembers.com/home/ico_search_top_4.png" alt=""></span><span>뷰티케어</span></a></li>
+      <li><a class="cat" href="/shop?cat=D30A30"><span class="ring"><img src="../../assets/ucspro.uvmembers.com/home/ico_search_top_5.png" alt=""></span><span>헤어/바디</span></a></li>
+      <li><a class="cat" href="/shop?cat=D30A40"><span class="ring"><img src="../../assets/ucspro.uvmembers.com/home/ico_search_top_6.png" alt=""></span><span>덴탈케어</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BEST -->
+<section class="sec" aria-labelledby="bestTitle">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><h2 id="bestTitle">베스트 상품</h2><p>회원님들이 이번 달 가장 많이 구매한 상품이에요</p></div>
+      <a class="more" href="/shop?sort=best"><span>베스트 전체보기</span><svg class="ico"><use href="#i-right"/></svg></a>
+    </div>
+    <div class="chips" role="tablist" aria-label="베스트 분야" id="bestTabs">
+      <button class="chip" role="tab" aria-selected="true" data-k="all">전체</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="hf">건강기능식품</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="food">건강식품</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="beauty">뷰티케어</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="body">헤어/바디</button>
+      <button class="chip" role="tab" aria-selected="false" data-k="dental">덴탈케어</button>
+    </div>
+    <ul class="grid" id="bestGrid" role="tabpanel" aria-labelledby="bestTitle"></ul>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="sec" aria-label="기획전">
+  <div class="wrap">
+    <a class="promo" href="/product/86?cat1=D30">
+      <img src="../../assets/ucsproapi.univera.com/upload_content/1/20261030/KakaoTalk_20261030_111959236.jpg" alt="유니베라 알로에 보습 기술 — 거친 발뒤꿈치가 아기발로, 베라힐 인텐시브 풋크림" loading="lazy">
+    </a>
+  </div>
+</section>
+
+<!-- SEASON -->
+<section class="sec" aria-labelledby="seasonTitle">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><h2 id="seasonTitle">겨울 시즌 추천</h2><p>찬 바람 부는 계절, 지금 챙기면 좋은 상품을 모았어요</p></div>
+    </div>
+    <ul class="grid" id="seasonGrid"></ul>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="sec" aria-labelledby="evTitle">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><h2 id="evTitle">지금 진행 중인 혜택</h2><p>멤버스몰에서만 받을 수 있는 이벤트를 확인하세요</p></div>
+      <a class="more" href="/event"><span>이벤트 전체보기</span><svg class="ico"><use href="#i-right"/></svg></a>
+    </div>
+    <ul class="ev-grid">
+      <li class="ev"><a href="/event/1">
+        <span class="ev-img"><img src="../d/img/event-new-start.jpg" alt="2026.11.1~ 유니베라 멤버스몰, 건강한 삶의 새로운 시작" loading="lazy"></span>
+        <span class="ev-state">진행 중</span>
+        <span class="ev-title">멤버스몰, 새로운 시작!</span>
+        <span class="ev-date">2026.11.01 ~</span>
+      </a></li>
+      <li class="ev"><a href="/event/2">
+        <span class="ev-img"><img src="../d/img/event-matapo.jpg" alt="2026.11.1~ 걷기만 해도, 영상만 봐도 매일 타는 포인트" loading="lazy"></span>
+        <span class="ev-state">진행 중</span>
+        <span class="ev-title">매일 타는 포인트 매.타.포</span>
+        <span class="ev-date">2026.11.01 ~</span>
+      </a></li>
+      <li class="ev"><a href="/event/3">
+        <span class="ev-img"><img src="../d/img/event-launching.jpg" alt="당신만을 위한 멤버스몰 런칭 이벤트 10/1 ~ 10/14" loading="lazy"></span>
+        <span class="ev-state end">종료</span>
+        <span class="ev-title">당신만을 위한, 멤버스몰 런칭 이벤트</span>
+        <span class="ev-date">2026.10.01 ~ 10.14</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<div class="bm" data-brand-media data-review="split"></div>
+
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <nav class="ft-links" aria-label="정책 및 안내">
+      <a href="/policy/privacy">개인정보처리방침</a>
+      <a href="/policy/terms">이용약관</a>
+      <a href="/guide/payment">결제·배송 안내</a>
+      <a href="/guide/return">교환·반품 안내</a>
+      <a href="/guide/escrow">구매안전서비스안내</a>
+      <a href="/policy/email">이메일주소 무단수집거부</a>
+      <a href="/cs">고객센터</a>
+    </nav>
+    <div class="ft-grid">
+      <div>
+        <img src="../../assets/ucspro.uvmembers.com/brand/logo-membersmall-h.png" alt="유니베라 멤버스몰" loading="lazy">
+        <dl>
+          <div><dt>상호</dt><dd>(주)유니베라</dd></div>
+          <div><dt>대표이사</dt><dd>김교만</dd></div>
+          <div><dt>사업자등록번호</dt><dd>206-81-24900</dd></div>
+          <div><dt>통신판매업신고</dt><dd>제2024-충남천안-0143호</dd></div>
+          <div><dt>주소</dt><dd>충청남도 천안시 동남구 병천면 매봉로 450-86 위즈덤센터</dd></div>
+          <div><dt>TEL</dt><dd>041.840.4800</dd></div>
+          <div><dt>E-MAIL</dt><dd>univera_aloe@univera.com</dd></div>
+        </dl>
+        <p class="copy">Copyright © 2026 Univera. All Rights Reserved.</p>
+      </div>
+      <div class="ft-cs">
+        <p>유니베라 고객센터</p>
+        <strong>080-022-7575</strong>
+        <p>평일 09:00 ~ 17:30 (토·일·공휴일 휴무)</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="하단 메뉴">
+  <a href="/" aria-current="page"><svg class="ico"><use href="#i-home"/></svg>홈</a>
+  <a href="/shop"><svg class="ico"><use href="#i-grid"/></svg>카테고리</a>
+  <a href="/search"><svg class="ico"><use href="#i-search"/></svg>검색</a>
+  <a href="/cart"><svg class="ico"><use href="#i-cart"/></svg>장바구니</a>
+  <a href="/mypage"><svg class="ico"><use href="#i-user"/></svg>마이페이지</a>
+</nav>
+
+<script>
+/* 실제 상품 데이터(mockups/data/products.json) 중 일부. d = 회원 할인율(시안용 가정치) */
+const P = {"1":{"n":"흑삼기력 데일리","p":130000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/흑삼기력 데일리_메인이미지.png","r":5,"rv":1,"c":"D20","d":15},"3":{"n":"멀티비타민 맥스","p":50000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/2024 멀티비타민 맥스_메인이미지.jpg","r":5,"rv":2,"c":"D20","d":5},"6":{"n":"유니베라 슈퍼겔 맥스 1호세트","p":135000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/유니베라 슈퍼겔 맥스 1호세트_메인이미지.png","r":4.8,"rv":7,"c":"D20","d":10},"7":{"n":"유니베라 슈퍼겔 맥스 2호세트","p":75000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/유니베라 슈퍼겔 맥스 2호세트_메인이미지(2).png","r":5,"rv":3,"c":"D20","d":10},"12":{"n":"New 알로에버 플러스 (신)","p":380000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로에버 플러스 2026_메인이미지.jpg","r":5,"rv":4,"c":"D20","d":10},"13":{"n":"알로에바이오틱스","p":165000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로에바이오틱스_메인이미지.png","r":null,"rv":null,"c":"D20","d":10},"14":{"n":"파이토클린 샷","p":70000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/파이토클린샷_메인이미지.png","r":5,"rv":2,"c":"D20","d":5},"21":{"n":"유니베라 레벨지 플러스 2026","p":290000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/20260805011532145_레벨지 플러스 2026_메인이미지.png","r":null,"rv":null,"c":"D20","d":10},"22":{"n":"유니베라 그린칼슘 플러스 2026(단품)","p":55000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/그린칼슘 플러스 2026(단품)_메인이미지.jpg","r":5,"rv":6,"c":"D20","d":10},"23":{"n":"남양 931 플러스","p":370000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/남양931플러스_메인이미지.jpg","r":5,"rv":4,"c":"D20","d":10},"24":{"n":"에이지엑스","p":90000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/에이지엑스_메인이미지.jpg","r":5,"rv":6,"c":"D20","d":10},"26":{"n":"유니베라 알로신","p":280000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로신_메인이미지.jpg","r":5,"rv":3,"c":"D20","d":10},"27":{"n":"흑삼기력 프리미엄","p":500000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/흑삼기력 프리미엄_메인이미지(4).png","r":null,"rv":null,"c":"D20","d":15},"28":{"n":"수면:온","p":90000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/수면온_메인이미지.png","r":null,"rv":null,"c":"D20","d":10},"29":{"n":"노회비책","p":590000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/노회비책_메인이미지.jpg","r":null,"rv":null,"c":"D20","d":10},"30":{"n":"빌리브 웰니스 푸드 S","p":110000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/빌리브 웰니스 푸드 S_메인이미지.jpg","r":null,"rv":null,"c":"D20","d":10},"32":{"n":"빌리브 뷰티 콜라겐","p":130000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/빌리브 뷰티 콜라겐_메인이미지.jpg","r":5,"rv":1,"c":"D20","d":10},"33":{"n":"알로에 테라샷","p":35000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로에 테라샷_메인이미지.png","r":null,"rv":null,"c":"D20","d":5},"35":{"n":"알로엔 디오리진 SOS 크림","p":30000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 디오리진 SOS 크림_메인이미지.png","r":5,"rv":2,"c":"D30","d":10},"48":{"n":"W389 더마 브라이트닝 필링젤","p":40000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/W389 더마 브라이트닝 필링젤_메인이미지.png","r":5,"rv":1,"c":"D30","d":10},"49":{"n":"알로엔 더화이트 래디언스 마스크팩","p":30000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 더화이트 래디언스 마스크팩_메인이미지.png","r":5,"rv":2,"c":"D30","d":10},"51":{"n":"알로엔 더화이트 래디언스 올인원","p":60000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 더화이트 래디언스 올인원_메인이미지.png","r":4.3,"rv":3,"c":"D30","d":10},"52":{"n":"알로엔 더화이트 래디언스 에센스","p":80000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 더화이트 래디언스 에센스_메인이미지.png","r":5,"rv":2,"c":"D30","d":10},"54":{"n":"알로엔 더골드 2종 기획세트","p":250000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 더골드 2종 기획세트_메인이미지.jpg","r":5,"rv":4,"c":"D30","d":15},"62":{"n":"W389 더마 브라이트닝 선크림 기획세트","p":50000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/20260805022323743_W389 더마 브라이트닝 선크림 기획세트_메인이미지.jpg","r":5,"rv":5,"c":"D30","d":10},"63":{"n":"알로엔 톤업 크림","p":45000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 톤업 크림_메인이미지.jpg","r":5,"rv":1,"c":"D30","d":5},"71":{"n":"알로엔 안티 헤어로스 샴푸","p":35000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/알로엔 안티 헤어로스 샴푸_메인이미지.jpg","r":5,"rv":2,"c":"D30","d":10},"73":{"n":"베라힐 내추럴 마일드 샴푸","p":25000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 내추럴 마일드 샴푸_메인이미지.jpg","r":5,"rv":2,"c":"D30","d":5},"74":{"n":"베라힐 내추럴 마일드 바디 워시","p":25000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 내추럴 마일드 바디워시_메인이미지.jpg","r":5,"rv":2,"c":"D30","d":5},"75":{"n":"베라힐 내추럴 마일드 바디 로션","p":20000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 내추럴 마일드 바디로션_메인이미지.jpg","r":5,"rv":3,"c":"D30","d":5},"76":{"n":"베라힐 내추럴 마일드 시크릿 케어","p":20000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 내추럴 마일드 시크릿케어_메인이미지.jpg","r":4.7,"rv":6,"c":"D30","d":5},"78":{"n":"힐탑가든 비누","p":15000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/힐탑가든 비누_메인이미지.jpg","r":5,"rv":1,"c":"D30","d":0},"79":{"n":"베라힐 퍼퓸드 핸드크림 듀오세트","p":15000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 퍼퓸드 핸드크림 듀오세트_메인이미지.jpg","r":5,"rv":2,"c":"D30","d":0},"80":{"n":"베라힐 토탈케어 치약","p":10000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20261022/KakaoTalk_20261022_092659565.png","r":5,"rv":2,"c":"D30","d":0},"81":{"n":"베라힐 덴탈 기획세트","p":50000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260805/베라힐 덴탈 기획세트_메인이미지.png","r":null,"rv":null,"c":"D30","d":5},"84":{"n":"알로엔 디오리진 스킨케어 100","p":40000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260916/FLID0000021891.png","r":5,"rv":5,"c":"D30","d":15},"85":{"n":"빌리브 알로 효소","p":180000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260929/20260929165113904_Vector.jpg","r":5,"rv":5,"c":"D20","d":10},"86":{"n":"베라힐 인텐시브 풋크림 세트","p":26000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260929/`Vector.jpg","r":null,"rv":null,"c":"D30","d":10},"87":{"n":"보타니티 알로에 플라워 시카 세럼","p":20000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260929/1000000360_detail_02.jpg","r":null,"rv":null,"c":"D30","d":5},"88":{"n":"보타니티 유니글로우 브라이트닝 세럼","p":35000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20260929/3Vector.jpg","r":4.3,"rv":3,"c":"D30","d":5},"89":{"n":"알로엔 디오리진 수딩스틱","p":25000,"img":"../../assets/ucsproapi.univera.com/upload_content/1/20261001/수딩스틱_(1280x1716).png","r":null,"rv":null,"c":"D30","d":10}};
+
+const BEST = {
+  all:    [85,6,1,22,76,62,24,84],
+  hf:     [6,1,22,24,7,12,26,23],
+  food:   [85,32,30,33,29],
+  beauty: [84,62,54,49,51,88,35,63],
+  body:   [76,71,73,75,74,79,78],
+  dental: [80,81]
+};
+const SEASON = [86,79,35,75,1,3,6,54];
+/* 상품 이름 앞 뱃지 */
+const TAGS = {85:['new','best'], 6:['best'], 1:['best'], 22:['best'], 76:['best'], 62:['best'], 24:['best'], 84:['best']};
+const CATNAME = {D20:'건강', D30:'뷰티'};
+const won = n => n.toLocaleString('ko-KR');
+const memberPrice = p => Math.round(p.p * (1 - (p.d||0)/100) / 10) * 10;
+const star = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg>';
+
+function card(id, i, opts={}){
+  const p = P[id]; if(!p) return '';
+  const mp = memberPrice(p);
+  const rank = opts.rank ? `<span class="rank" aria-label="${i+1}위">${i+1}</span>` : '';
+  const tags = (TAGS[id]||[]).map(t=>`<span class="ptag ${t}">${t.toUpperCase()}</span>`).join('');
+  const flag = opts.flag ? `<span class="flag">NEW</span>` : '';
+  const priceHtml = p.d
+    ? `<del aria-label="정가">${won(p.p)}원</del><span class="now"><span class="rate" aria-label="할인율">${p.d}%</span><strong>${won(mp)}<small>원</small></strong><span class="lbl">멤버가</span></span>`
+    : `<span class="now"><strong>${won(p.p)}<small>원</small></strong><span class="lbl">멤버가</span></span>`;
+  const rating = p.rv ? `<span class="stars">${star}${p.r.toFixed(1)}<span>(후기 ${p.rv})</span></span>` : '';
+  const ship = '';
+  return `<li class="card">
+    <a href="/product/${id}?cat1=${p.c}">
+      <span class="thumb"><img src="${encodeURI(p.img)}" alt="" loading="lazy">${flag}${rank||tags?`<span class="ptags">${rank}${tags}</span>`:''}</span>
+      <span class="info">
+        <span class="name">${p.n}</span>
+        <span class="price">${priceHtml}</span>
+        <span class="meta">${rating}${ship}</span>
+      </span>
+    </a>
+    <div class="actions"><button class="cart-btn" type="button" aria-label="${p.n} 찜하기" aria-pressed="false"><svg class="ico"><use href="#i-heart"/></svg></button></div>
+    <button class="put-btn" type="button" aria-label="${p.n} 장바구니에 담기"><svg class="ico"><use href="#i-cart"/></svg>담기</button>
+  </li>`;
+}
+/* position the cart button at bottom-right of the square tile */
+function placeActions(root){
+  root.querySelectorAll('.card').forEach(c=>{
+    const t=c.querySelector('.thumb'); const a=c.querySelector('.actions');
+    a.style.height=(t.offsetHeight-18)+'px';
+  });
+}
+
+/* 전체메뉴 열고 닫기 */
+{
+  const btn=document.querySelector('.allmenu'), mm=document.getElementById('megamenu');
+  const set=open=>{
+    btn.setAttribute('aria-expanded',open);
+    if(open){ mm.hidden=false; mm.getBoundingClientRect(); /* 닫힌 상태를 먼저 그려야 펼쳐지는 움직임이 보임 */ mm.classList.add('is-open'); }
+    else{ mm.classList.remove('is-open'); setTimeout(()=>{ if(btn.getAttribute('aria-expanded')!=='true') mm.hidden=true; },450); }
+  };
+  // 마우스: 카테고리 버튼에 올리면 열리고, 버튼과 메뉴판을 모두 벗어나면 닫힘
+  let t;
+  [btn,mm].forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ clearTimeout(t); set(true); });
+    el.addEventListener('mouseleave',()=>{ t=setTimeout(()=>set(false),150); });
+  });
+  // 키보드·터치는 누르면 열고 닫기
+  // (마우스로 이미 열린 상태에서 눌러도 닫히지 않게)
+  btn.addEventListener('click',e=>{ if(e.pointerType==='mouse') return set(true); set(btn.getAttribute('aria-expanded')!=='true'); });
+  document.addEventListener('click',e=>{ if(!mm.contains(e.target)&&!btn.contains(e.target)) set(false); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&btn.getAttribute('aria-expanded')==='true'){ set(false); btn.focus(); } });
+  const mains=[...mm.querySelectorAll('.cm-main a')], subs=[...mm.querySelectorAll('.cm-sub ul')];
+  const pick=i=>{ mains.forEach(a=>a.classList.toggle('is-on',a.dataset.i===i)); subs.forEach(u=>u.hidden=u.dataset.i!==i); };
+  mains.forEach(a=>{ a.addEventListener('mouseenter',()=>pick(a.dataset.i)); a.addEventListener('focus',()=>pick(a.dataset.i)); });
+}
+/* 찜하기 하트 토글 */
+document.addEventListener('click', e=>{
+  const b=e.target.closest('.cart-btn[aria-pressed]'); if(!b) return;
+  b.setAttribute('aria-pressed', b.getAttribute('aria-pressed')!=='true');
+});
+const bestGrid = document.getElementById('bestGrid');
+function renderBest(k){ bestGrid.innerHTML = BEST[k].map((id,i)=>card(id,i,{rank:true})).join(''); placeActions(bestGrid); }
+document.getElementById('bestTabs').addEventListener('click', e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  e.currentTarget.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-selected', x===b));
+  renderBest(b.dataset.k);
+});
+renderBest('all');
+
+const seasonGrid = document.getElementById('seasonGrid');
+seasonGrid.innerHTML = SEASON.map((id,i)=>card(id,i)).join(''); placeActions(seasonGrid);
+addEventListener('resize', ()=>{placeActions(bestGrid);placeActions(seasonGrid)});
+addEventListener('load', ()=>{placeActions(bestGrid);placeActions(seasonGrid)});
+
+
+/* Hero carousel */
+(function(){
+  const slides=[...document.querySelectorAll('#heroTrack .slide')];
+  const cur=document.getElementById('heroCur');
+  const pauseBtn=document.getElementById('heroPause');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0, timer=null, playing=!reduce;
+  function go(n){
+    i=(n+slides.length)%slides.length;
+    slides.forEach((s,k)=>{s.classList.toggle('is-on',k===i);s.setAttribute('aria-hidden',k!==i);s.querySelector('a').tabIndex=k===i?0:-1});
+    cur.textContent=i+1;
+  }
+  function start(){stop(); if(playing) timer=setInterval(()=>go(i+1),5000)}
+  function stop(){clearInterval(timer)}
+  function restart(){start()}
+  function setPlaying(v){playing=v;pauseBtn.innerHTML=`<svg class="ico"><use href="#i-${v?'pause':'play'}"/></svg>`;pauseBtn.setAttribute('aria-label',v?'자동 넘김 멈춤':'자동 넘김 시작');v?start():stop()}
+  document.getElementById('heroPrev').onclick=()=>{go(i-1);restart()};
+  document.getElementById('heroNext').onclick=()=>{go(i+1);restart()};
+  document.querySelector('.hero-arrow.prev').onclick=()=>{go(i-1);restart()};
+  document.querySelector('.hero-arrow.next').onclick=()=>{go(i+1);restart()};
+  pauseBtn.onclick=()=>setPlaying(!playing);
+  const hero=document.querySelector('.hero');
+  hero.addEventListener('mouseenter',stop); hero.addEventListener('mouseleave',start);
+  hero.addEventListener('focusin',stop); hero.addEventListener('focusout',start);
+  go(0); setPlaying(playing);
+})();
+</script>
+<script src="../data/media-data.js" defer></script>
+<script src="../shared/media.js" defer></script>
+<script>
+/* 메뉴 줄만 남았을 때 아래 그림자 */
+{const hd=document.querySelector('.hd'),top=hd.querySelector('.hd-top');const on=()=>hd.classList.toggle('is-stuck',hd.getBoundingClientRect().top<=-top.offsetHeight+1&&scrollY>0);addEventListener('scroll',on,{passive:true});on();}
+</script>
+</body>
+</html>
