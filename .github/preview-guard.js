@@ -1,11 +1,5 @@
 // 공개 미리보기 전용: 배포할 때만 들어가고 원본 시안은 바꾸지 않는다.
 (() => {
-  const bar = document.createElement('div');
-  bar.textContent = '디자인 시안입니다. 실제 서비스가 아니며 로그인할 수 없습니다.';
-  bar.setAttribute('role', 'note');
-  bar.style.cssText = 'position:relative;z-index:2147483647;background:#222;color:#fff;font:14px/1.5 sans-serif;text-align:center;padding:8px 16px';
-  document.body.prepend(bar);
-
   const toast = document.createElement('div');
   toast.setAttribute('role', 'status');
   toast.style.cssText = 'position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:2147483647;background:#222;color:#fff;font:14px/1.5 sans-serif;padding:10px 18px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .2s;max-width:90vw';
